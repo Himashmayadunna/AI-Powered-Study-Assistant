@@ -1,76 +1,15 @@
+import {
+	featureCards,
+	quickActions,
+	recentStudies,
+	scheduleItems,
+	summaryCards,
+	weeklyStudyTime,
+} from '../data/dashboardContent'
+
 type DashboardProps = {
 	onMenuClick: () => void
 }
-
-const summaryCards = [
-  {
-    label: 'Courses enrolled',
-    value: '12',
-    icon: '🎓',
-  },
-  {
-    label: 'Courses completed',
-    value: '8',
-    icon: '✅',
-  },
-  {
-    label: 'Quizzes taken',
-    value: '24',
-    icon: '🧩',
-  },
-]
-
-const weeklyStudyTime = [
-  { day: 'Mon', value: 42 },
-  { day: 'Tue', value: 62 },
-  { day: 'Wed', value: 48 },
-  { day: 'Thu', value: 92, active: true },
-  { day: 'Fri', value: 32 },
-  { day: 'Sat', value: 58 },
-  { day: 'Sun', value: 22 },
-]
-
-const recentStudies = [
-  {
-    course: 'Introduction to Neural Networks',
-    start: '09:15 AM',
-    end: '10:45 AM',
-    duration: '1h 30m',
-  },
-  {
-    course: 'Python for Data Science',
-    start: '02:00 PM',
-    end: '03:15 PM',
-    duration: '1h 15m',
-  },
-  {
-    course: 'Advanced AI Ethics',
-    start: 'Yesterday',
-    end: 'Yesterday',
-    duration: '2h 45m',
-  },
-]
-
-const scheduleItems = [
-  {
-    time: '09:00 AM',
-    title: 'Neural Networks 101',
-    status: 'Completed',
-    state: 'done',
-  },
-  {
-    time: '10:00 AM',
-    title: 'Advanced AI Ethics',
-    status: 'Happening now',
-    state: 'current',
-  },
-  {
-    time: '01:30 PM',
-    title: 'Algorithm Complexity',
-    status: 'Upcoming',
-    state: 'upcoming',
-  },
-]
 
 function Dashboard({ onMenuClick }: DashboardProps) {
 	return (
@@ -100,6 +39,35 @@ function Dashboard({ onMenuClick }: DashboardProps) {
 				</div>
 			</header>
 
+			<section className="hero-panel panel">
+				<div className="hero-panel__content">
+					<p className="panel__label">Basic website structure</p>
+					<h3>Everything a student needs to plan, study, and review in one place.</h3>
+					<p>
+						This layout gives the site a clear entry point, a visible action area, and
+						reusable content sections for an AI assistant dashboard.
+					</p>
+					<div className="hero-panel__actions">
+						<button className="topbar-button topbar-button--accent" type="button">
+							Start a study plan
+						</button>
+						<button className="topbar-button topbar-button--ghost" type="button">
+							See how it works
+						</button>
+					</div>
+				</div>
+
+				<div className="hero-panel__stats" aria-label="Quick site highlights">
+					{featureCards.map((card) => (
+						<article className="feature-card" key={card.title}>
+							<p className="feature-card__accent">{card.accent}</p>
+							<strong>{card.title}</strong>
+							<span>{card.description}</span>
+						</article>
+					))}
+				</div>
+			</section>
+
 			<section className="summary-grid">
 				{summaryCards.map((card) => (
 					<article className="summary-card" key={card.label}>
@@ -110,6 +78,20 @@ function Dashboard({ onMenuClick }: DashboardProps) {
 						</div>
 					</article>
 				))}
+			</section>
+
+			<section className="quick-actions panel">
+				<div className="panel__header">
+					<h3>Quick actions</h3>
+				</div>
+				<div className="quick-actions__grid">
+					{quickActions.map((action) => (
+						<article className="quick-actions__card" key={action.label}>
+							<p>{action.label}</p>
+							<span>{action.helper}</span>
+						</article>
+					))}
+				</div>
 			</section>
 
 			<section className="dashboard-layout">
@@ -199,6 +181,18 @@ function Dashboard({ onMenuClick }: DashboardProps) {
 						<div className="focus-session">
 							<div className="focus-session__timer">00:00:01</div>
 							<p>Math revision sprint</p>
+						</div>
+					</article>
+
+					<article className="panel panel--overview">
+						<p className="panel__label">What this site provides</p>
+						<div className="overview-list">
+							{quickActions.map((action) => (
+								<div className="overview-list__item" key={action.label}>
+									<strong>{action.label}</strong>
+									<span>{action.helper}</span>
+								</div>
+							))}
 						</div>
 					</article>
 				</aside>
